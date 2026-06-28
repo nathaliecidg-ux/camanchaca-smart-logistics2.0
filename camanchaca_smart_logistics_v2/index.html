@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camanchaca Smart Logistics</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+  <div class="login-overlay"></div>
+  <div class="login-card">
+    <img src="assets/logo-camanchaca.png" class="login-logo" alt="Camanchaca">
+    <h1>Smart Logistics ERP</h1>
+    <p>Sistema Inteligente de Gestión Logística en Tiempo Real</p>
+    <label>Usuario</label><input value="admin@camanchaca.cl">
+    <label>Contraseña</label><input type="password" value="123456">
+    <button onclick="login()">Ingresar al sistema</button>
+    <small>Prototipo académico | Innovación y Emprendimiento II</small>
+  </div>
+</section>
+
+<section id="app" class="app">
+<aside class="sidebar">
+  <div class="brand"><img src="assets/logo-camanchaca.png" alt="Logo"><span>Smart Logistics</span></div>
+  <nav>
+    <button class="active" onclick="showPage('dashboard',this)">📊 Dashboard</button>
+    <button onclick="showPage('control',this)">🛰 Centro de Control</button>
+    <button onclick="showPage('inventario',this)">📦 Inventario</button>
+    <button onclick="showPage('solicitudes',this)">📝 Solicitudes</button>
+    <button onclick="showPage('qr',this)">🔳 Trazabilidad QR</button>
+    <button onclick="showPage('telemetria',this)">🚛 Telemetría GPS</button>
+    <button onclick="showPage('ia',this)">🤖 IA Predictiva</button>
+    <button onclick="showPage('proveedores',this)">🏭 Proveedores</button>
+    <button onclick="showPage('reportes',this)">📈 Reportes</button>
+  </nav>
+  <div class="sidebar-footer"><button onclick="toggleDark()">🌙 Modo oscuro</button><button onclick="logout()">Salir</button></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div><h1>Camanchaca Smart Logistics</h1><p>Planta Coronel | Trazabilidad QR + Telemetría + IA Predictiva</p></div>
+  <div class="top-actions">
+    <button onclick="toggleChat()">💬 IA</button><button onclick="openNotifications()">🔔 <span id="notifCount">3</span></button>
+    <button class="simulate" onclick="simulateOperation()">▶ Simular operación</button><div class="profile">👤 Nathalie | Admin</div>
+  </div>
+</header>
+
+<section id="dashboard" class="page active">
+  <div class="hero"><div class="hero-text"><h2>Torre de Control Logística en Tiempo Real</h2><p>Plataforma integrada para anticipar quiebres de stock, monitorear rutas, conectar proveedores y asegurar continuidad operacional.</p><button onclick="simulateOperation()">▶ Iniciar simulación</button></div></div>
+  <div class="kpi-grid">
+    <div class="kpi"><span>📦</span><p>Stock disponible</p><h3 id="stockTotal">532</h3><small>+12% precisión</small></div>
+    <div class="kpi"><span>📝</span><p>Pedidos activos</p><h3 id="ordersTotal">12</h3><small>4 urgentes</small></div>
+    <div class="kpi"><span>🚛</span><p>Vehículos en ruta</p><h3>3</h3><small>GPS activo</small></div>
+    <div class="kpi"><span>⚠️</span><p>Alertas activas</p><h3 id="alertsTotal">2</h3><small>Atención requerida</small></div>
+    <div class="kpi"><span>🤖</span><p>Riesgo IA</p><h3>92%</h3><small>Correa A50</small></div>
+    <div class="kpi"><span>🏭</span><p>Proveedores</p><h3>8</h3><small>6 conectados</small></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h2>Estado de Inventario</h2>
+      <div class="bar-row"><label>Óptimo</label><div class="bar"><span style="width:82%"></span></div><b>426</b></div>
+      <div class="bar-row"><label>Bajo</label><div class="bar yellow"><span style="width:35%"></span></div><b>12</b></div>
+      <div class="bar-row"><label>Crítico</label><div class="bar red"><span style="width:12%"></span></div><b>3</b></div>
+    </div>
+    <div class="card"><h2>Alertas Inteligentes</h2><div class="alert">⚠ Stock crítico: Motor M320</div><div class="alert">⚠ Retraso proveedor SKF: 15 minutos</div><div class="alert">🤖 IA recomienda comprar Correa A50</div></div>
+  </div>
+</section>
+
+<section id="control" class="page">
+  <div class="control-layout">
+    <div class="card big"><h2>Centro de Control Operacional</h2><div class="mini-map"><div class="map-road"></div><div class="map-place plant">🏭<small>Coronel</small></div><div class="moving-truck">🚛</div><div class="map-place target">📍<small>Mantención</small></div><div class="gps-pulse"></div></div></div>
+    <div class="card"><h2>Operación en vivo</h2><div class="live-item"><b>TRK-07</b><span>En ruta</span></div><div class="live-item"><b>ETA</b><span>10:45 hrs</span></div><div class="live-item"><b>Velocidad</b><span id="speedLive">68 km/h</span></div><div class="live-item"><b>Pedido</b><span>Rodamiento SKF 6205</span></div><button onclick="showPage('telemetria')">Ver telemetría completa</button></div>
+  </div>
+</section>
+
+<section id="inventario" class="page">
+  <div class="card"><div class="section-head"><h2>Inventario Inteligente</h2><div><input id="searchInv" onkeyup="filterInventory()" placeholder="Buscar insumo, código o ubicación..."><button onclick="modal('Nuevo producto','Registro simulado para ingresar un nuevo insumo.')">+ Nuevo</button><button onclick="modal('Exportar Excel','Reporte exportado correctamente en formato simulado.')">Exportar</button></div></div>
+  <table id="inventoryTable"><thead><tr><th>Código</th><th>Producto</th><th>Ubicación</th><th>Stock</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
+    <tr><td>6205</td><td>Rodamiento SKF</td><td>Pasillo B-03</td><td>35</td><td><span class="tag ok">Óptimo</span></td><td><button onclick="modal('Historial 6205','Ingreso 08:15 | QR 08:30 | Ruta 09:10 | Entrega 10:20')">Historial</button></td></tr>
+    <tr><td>A50</td><td>Correa industrial</td><td>Rack C-01</td><td>10</td><td><span class="tag low">Bajo</span></td><td><button onclick="showPage('ia')">Ver IA</button></td></tr>
+    <tr><td>M320</td><td>Motor auxiliar</td><td>Zona crítica</td><td>2</td><td><span class="tag crit">Crítico</span></td><td><button onclick="modal('Alerta crítica','Se recomienda generar orden de compra inmediata.')">Alerta</button></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="solicitudes" class="page">
+  <div class="workflow"><div class="step done">Solicitud creada<br><small>Mantención pide Rodamiento SKF</small></div><div class="step done">Stock validado<br><small>Disponibilidad revisada</small></div><div class="step active-step">Bodega prepara<br><small>QR escaneado</small></div><div class="step">En transporte<br><small>Telemetría activa</small></div><div class="step">Entregado<br><small>Confirmación final</small></div></div>
+  <div class="card"><h2>Solicitudes recientes</h2><table><tr><th>Solicitud</th><th>Área</th><th>Producto</th><th>Estado</th><th>Acción</th></tr><tr><td>SOL-1024</td><td>Mantención</td><td>Rodamiento SKF</td><td><span class="tag ok">Aprobada</span></td><td><button onclick="modal('SOL-1024','Solicitud creada por mantención y aprobada por bodega.')">Ver</button></td></tr><tr><td>SOL-1025</td><td>Operaciones</td><td>Correa A50</td><td><span class="tag low">Pendiente</span></td><td><button onclick="showPage('ia')">Analizar IA</button></td></tr></table></div>
+</section>
+
+<section id="qr" class="page">
+  <div class="grid-2"><div class="card qr-card"><h2>Trazabilidad QR</h2><div class="fake-qr"></div><button onclick="modal('QR escaneado','Producto: Rodamiento SKF 6205 | Responsable: Juan Soto | Estado: En transporte | Camión: TRK-07 | Destino: Mantención Planta Coronel')">📷 Escanear QR</button></div>
+  <div class="card"><h2>Historial del insumo</h2><div class="timeline"><p>08:00 Solicitud creada</p><p>08:15 Bodega aprueba</p><p>08:30 QR escaneado</p><p>09:10 Camión sale a ruta</p><p>10:20 Entrega estimada</p></div></div></div>
+</section>
+
+<section id="telemetria" class="page">
+  <div class="grid-2"><div class="card big"><h2>Telemetría GPS en Tiempo Real</h2><div class="premium-map"><div class="road-main"></div><div class="road-secondary"></div><div class="map-label origin">🏭 Planta Camanchaca</div><div class="map-label destination">📍 Área Mantención</div><div class="truck-gps">🚛</div><div class="radar"></div></div></div>
+  <div class="card"><h2>Datos del vehículo</h2><div class="metric"><span>Vehículo</span><b>TRK-07</b></div><div class="metric"><span>Conductor</span><b>Carlos Díaz</b></div><div class="metric"><span>Velocidad</span><b id="speed">68 km/h</b></div><div class="metric"><span>ETA</span><b>10:45 hrs</b></div><div class="metric"><span>Combustible</span><b>74%</b></div><div class="metric"><span>Temperatura</span><b>4°C</b></div><button onclick="modal('Alerta predictiva de ruta','Se detecta congestión leve. Retraso estimado: 15 minutos. Se recomienda ruta alternativa.')">Ver alerta predictiva</button></div></div>
+</section>
+
+<section id="ia" class="page">
+  <div class="grid-2"><div class="card"><h2>IA Predictiva</h2><p>Riesgo de quiebre de stock en <b>Correa A50</b></p><div class="risk-circle">92%</div><p>Fecha estimada de quiebre: 3 días</p><button onclick="modal('Orden de compra generada','La IA recomienda comprar 40 unidades de Correa A50 y notificar al proveedor ABB.')">Generar orden de compra</button></div>
+  <div class="card"><h2>Recomendaciones IA</h2><div class="alert">🤖 Aumentar stock mínimo de Correa A50.</div><div class="alert">🤖 Integrar confirmación automática del proveedor.</div><div class="alert">🤖 Activar plan de contingencia por falla tecnológica.</div></div></div>
+</section>
+
+<section id="proveedores" class="page">
+  <div class="supplier-grid"><div class="supplier"><h2>SKF</h2><p>🚛 En ruta</p><p>Entrega: 18/06/2026</p><p>★★★★★</p><button onclick="modal('Proveedor SKF','Pedido confirmado y en ruta hacia Planta Coronel.')">Ver pedido</button></div><div class="supplier"><h2>ABB</h2><p>📦 Preparando</p><p>Entrega: 19/06/2026</p><p>★★★★☆</p><button onclick="modal('Proveedor ABB','Pedido en preparación. Confirmación automática activa.')">Ver pedido</button></div><div class="supplier"><h2>Siemens</h2><p>✅ Entregado</p><p>Entrega: 17/06/2026</p><p>★★★★★</p><button onclick="modal('Proveedor Siemens','Pedido entregado y validado con QR.')">Ver pedido</button></div></div>
+</section>
+
+<section id="reportes" class="page">
+  <div class="grid-2"><div class="card"><h2>Reporte tipo Power BI</h2><div class="chart-bars"><div style="height:55%"><span>Ene</span></div><div style="height:72%"><span>Feb</span></div><div style="height:88%"><span>Mar</span></div><div style="height:64%"><span>Abr</span></div><div style="height:95%"><span>May</span></div></div></div>
+  <div class="card"><h2>Indicadores de mejora</h2><div class="metric"><span>Reducción de retrasos</span><b>35%</b></div><div class="metric"><span>Precisión de inventario</span><b>98%</b></div><div class="metric"><span>Trazabilidad</span><b>100%</b></div><div class="metric"><span>Tiempo respuesta bodega</span><b>-28%</b></div></div></div>
+</section>
+
+</main></section>
+<div id="modal" class="modal" onclick="closeModal(event)"><div class="modal-box"><h2 id="modalTitle"></h2><p id="modalText"></p><button onclick="hideModal()">Cerrar</button></div></div>
+<div id="toast" class="toast"></div>
+<div id="chat" class="chat"><h3>💬 Asistente IA Logístico</h3><p>Detecté riesgo de quiebre en Correa A50. Recomiendo generar orden de compra automática y validar proveedor.</p><button onclick="modal('Asistente IA','Para evitar retrasos, priorice insumos críticos, valide stock y active proveedor alternativo.')">Preguntar a IA</button></div>
+<script src="js/app.js"></script>
+</body>
+</html>
